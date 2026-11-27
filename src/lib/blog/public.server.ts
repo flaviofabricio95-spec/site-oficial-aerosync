@@ -1,6 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-export function publicClient(url: string, key: string) {
+export function publicClient(envUrl?: string, envKey?: string) {
+  // Published workers may not expose SUPABASE_* at runtime; fall back to the build-time public config.
+  const url = envUrl || import.meta.env["VITE_SUPABASE_URL"];
+  const key = envKey || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+  if (!url || !key) throw new Error("Configuração do backend indisponível.");
   return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: {
