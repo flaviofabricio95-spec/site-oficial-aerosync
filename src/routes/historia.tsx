@@ -12,6 +12,8 @@ export const Route = createFileRoute("/historia")({
       { name: "description", content: "A trajetória da AeroSync: paixão pela aviação e compromisso com a segurança e conformidade ANAC." },
       { property: "og:title", content: "Nossa História — AeroSync Consultoria" },
       { property: "og:description", content: "Uma história construída sobre excelência em consultoria aeronáutica." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/historia" }],
   }),

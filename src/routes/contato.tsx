@@ -16,6 +16,8 @@ export const Route = createFileRoute("/contato")({
       { name: "description", content: "Fale com a AeroSync. Análise preliminar do seu projeto em até 24h úteis." },
       { property: "og:title", content: "Contato — AeroSync Consultoria" },
       { property: "og:description", content: "Vamos iniciar sua jornada regulatória." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/contato" }],
   }),

@@ -9,19 +9,35 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ServicosRouteImport } from './routes/servicos'
-import { Route as HistoriaRouteImport } from './routes/historia'
-import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as HistoriaRouteImport } from './routes/historia'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ServicosRouteImport } from './routes/servicos'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as BlogLoginRouteImport } from './routes/blog.login'
+import { Route as AuthenticatedBlogCategoriasRouteImport } from './routes/_authenticated/blog.categorias'
+import { Route as AuthenticatedBlogPainelRouteImport } from './routes/_authenticated/blog.painel'
+import { Route as AuthenticatedBlogUsuariosRouteImport } from './routes/_authenticated/blog.usuarios'
+import { Route as AuthenticatedBlogEditorIdRouteImport } from './routes/_authenticated/blog.editor.$id'
+import { Route as ApiPublicBlogImagesPostIdFileRouteImport } from './routes/api/public/blog/images/$postId.$file'
 
-const ServicosRoute = ServicosRouteImport.update({
-  id: '/servicos',
-  path: '/servicos',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HistoriaRoute = HistoriaRouteImport.update({
-  id: '/historia',
-  path: '/historia',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -29,60 +45,215 @@ const ContatoRoute = ContatoRouteImport.update({
   path: '/contato',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const HistoriaRoute = HistoriaRouteImport.update({
+  id: '/historia',
+  path: '/historia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicosRoute = ServicosRouteImport.update({
+  id: '/servicos',
+  path: '/servicos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogLoginRoute = BlogLoginRouteImport.update({
+  id: '/blog/login',
+  path: '/blog/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedBlogCategoriasRoute =
+  AuthenticatedBlogCategoriasRouteImport.update({
+    id: '/blog/categorias',
+    path: '/blog/categorias',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedBlogPainelRoute = AuthenticatedBlogPainelRouteImport.update({
+  id: '/blog/painel',
+  path: '/blog/painel',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedBlogUsuariosRoute =
+  AuthenticatedBlogUsuariosRouteImport.update({
+    id: '/blog/usuarios',
+    path: '/blog/usuarios',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedBlogEditorIdRoute =
+  AuthenticatedBlogEditorIdRouteImport.update({
+    id: '/blog/editor/$id',
+    path: '/blog/editor/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiPublicBlogImagesPostIdFileRoute =
+  ApiPublicBlogImagesPostIdFileRouteImport.update({
+    id: '/api/public/blog/images/$postId/$file',
+    path: '/api/public/blog/images/$postId/$file',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/contato': typeof ContatoRoute
   '/historia': typeof HistoriaRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/servicos': typeof ServicosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/login': typeof BlogLoginRoute
+  '/blog/': typeof BlogIndexRoute
+  '/blog/categorias': typeof AuthenticatedBlogCategoriasRoute
+  '/blog/painel': typeof AuthenticatedBlogPainelRoute
+  '/blog/usuarios': typeof AuthenticatedBlogUsuariosRoute
+  '/blog/editor/$id': typeof AuthenticatedBlogEditorIdRoute
+  '/api/public/blog/images/$postId/$file': typeof ApiPublicBlogImagesPostIdFileRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/contato': typeof ContatoRoute
   '/historia': typeof HistoriaRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/servicos': typeof ServicosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/login': typeof BlogLoginRoute
+  '/blog': typeof BlogIndexRoute
+  '/blog/categorias': typeof AuthenticatedBlogCategoriasRoute
+  '/blog/painel': typeof AuthenticatedBlogPainelRoute
+  '/blog/usuarios': typeof AuthenticatedBlogUsuariosRoute
+  '/blog/editor/$id': typeof AuthenticatedBlogEditorIdRoute
+  '/api/public/blog/images/$postId/$file': typeof ApiPublicBlogImagesPostIdFileRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/contato': typeof ContatoRoute
   '/historia': typeof HistoriaRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/servicos': typeof ServicosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/blog/login': typeof BlogLoginRoute
+  '/blog/': typeof BlogIndexRoute
+  '/_authenticated/blog/categorias': typeof AuthenticatedBlogCategoriasRoute
+  '/_authenticated/blog/painel': typeof AuthenticatedBlogPainelRoute
+  '/_authenticated/blog/usuarios': typeof AuthenticatedBlogUsuariosRoute
+  '/_authenticated/blog/editor/$id': typeof AuthenticatedBlogEditorIdRoute
+  '/api/public/blog/images/$postId/$file': typeof ApiPublicBlogImagesPostIdFileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/contato' | '/historia' | '/servicos'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/contato'
+    | '/historia'
+    | '/reset-password'
+    | '/servicos'
+    | '/sitemap.xml'
+    | '/blog/$slug'
+    | '/blog/login'
+    | '/blog/'
+    | '/blog/categorias'
+    | '/blog/painel'
+    | '/blog/usuarios'
+    | '/blog/editor/$id'
+    | '/api/public/blog/images/$postId/$file'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contato' | '/historia' | '/servicos'
-  id: '__root__' | '/' | '/contato' | '/historia' | '/servicos'
+  to:
+    | '/'
+    | '/auth'
+    | '/contato'
+    | '/historia'
+    | '/reset-password'
+    | '/servicos'
+    | '/sitemap.xml'
+    | '/blog/$slug'
+    | '/blog/login'
+    | '/blog'
+    | '/blog/categorias'
+    | '/blog/painel'
+    | '/blog/usuarios'
+    | '/blog/editor/$id'
+    | '/api/public/blog/images/$postId/$file'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/contato'
+    | '/historia'
+    | '/reset-password'
+    | '/servicos'
+    | '/sitemap.xml'
+    | '/blog/$slug'
+    | '/blog/login'
+    | '/blog/'
+    | '/_authenticated/blog/categorias'
+    | '/_authenticated/blog/painel'
+    | '/_authenticated/blog/usuarios'
+    | '/_authenticated/blog/editor/$id'
+    | '/api/public/blog/images/$postId/$file'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   ContatoRoute: typeof ContatoRoute
   HistoriaRoute: typeof HistoriaRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ServicosRoute: typeof ServicosRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogLoginRoute: typeof BlogLoginRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  ApiPublicBlogImagesPostIdFileRoute: typeof ApiPublicBlogImagesPostIdFileRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/servicos': {
-      id: '/servicos'
-      path: '/servicos'
-      fullPath: '/servicos'
-      preLoaderRoute: typeof ServicosRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/historia': {
-      id: '/historia'
-      path: '/historia'
-      fullPath: '/historia'
-      preLoaderRoute: typeof HistoriaRouteImport
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -92,21 +263,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContatoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/historia': {
+      id: '/historia'
+      path: '/historia'
+      fullPath: '/historia'
+      preLoaderRoute: typeof HistoriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicos': {
+      id: '/servicos'
+      path: '/servicos'
+      fullPath: '/servicos'
+      preLoaderRoute: typeof ServicosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/login': {
+      id: '/blog/login'
+      path: '/blog/login'
+      fullPath: '/blog/login'
+      preLoaderRoute: typeof BlogLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/blog/categorias': {
+      id: '/_authenticated/blog/categorias'
+      path: '/blog/categorias'
+      fullPath: '/blog/categorias'
+      preLoaderRoute: typeof AuthenticatedBlogCategoriasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/blog/painel': {
+      id: '/_authenticated/blog/painel'
+      path: '/blog/painel'
+      fullPath: '/blog/painel'
+      preLoaderRoute: typeof AuthenticatedBlogPainelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/blog/usuarios': {
+      id: '/_authenticated/blog/usuarios'
+      path: '/blog/usuarios'
+      fullPath: '/blog/usuarios'
+      preLoaderRoute: typeof AuthenticatedBlogUsuariosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/blog/editor/$id': {
+      id: '/_authenticated/blog/editor/$id'
+      path: '/blog/editor/$id'
+      fullPath: '/blog/editor/$id'
+      preLoaderRoute: typeof AuthenticatedBlogEditorIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/blog/images/$postId/$file': {
+      id: '/api/public/blog/images/$postId/$file'
+      path: '/api/public/blog/images/$postId/$file'
+      fullPath: '/api/public/blog/images/$postId/$file'
+      preLoaderRoute: typeof ApiPublicBlogImagesPostIdFileRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBlogCategoriasRoute: typeof AuthenticatedBlogCategoriasRoute
+  AuthenticatedBlogPainelRoute: typeof AuthenticatedBlogPainelRoute
+  AuthenticatedBlogUsuariosRoute: typeof AuthenticatedBlogUsuariosRoute
+  AuthenticatedBlogEditorIdRoute: typeof AuthenticatedBlogEditorIdRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBlogCategoriasRoute: AuthenticatedBlogCategoriasRoute,
+  AuthenticatedBlogPainelRoute: AuthenticatedBlogPainelRoute,
+  AuthenticatedBlogUsuariosRoute: AuthenticatedBlogUsuariosRoute,
+  AuthenticatedBlogEditorIdRoute: AuthenticatedBlogEditorIdRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   ContatoRoute: ContatoRoute,
   HistoriaRoute: HistoriaRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ServicosRoute: ServicosRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  BlogLoginRoute: BlogLoginRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  ApiPublicBlogImagesPostIdFileRoute: ApiPublicBlogImagesPostIdFileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

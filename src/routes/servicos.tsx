@@ -10,6 +10,8 @@ export const Route = createFileRoute("/servicos")({
       { name: "description", content: "Certificação RBAC 135/141/145, SGSO/SMS, auditorias e assessoria regulatória ANAC." },
       { property: "og:title", content: "Serviços — AeroSync Consultoria" },
       { property: "og:description", content: "Soluções completas para sua operação aérea." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/servicos" }],
   }),

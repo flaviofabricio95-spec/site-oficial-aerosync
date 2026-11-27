@@ -40,6 +40,7 @@ export function Footer() {
             <li><Link to="/historia" className="hover:text-[#F5A623] transition-colors">HISTÓRIA</Link></li>
             <li><Link to="/servicos" className="hover:text-[#F5A623] transition-colors">SERVIÇOS</Link></li>
             <li><Link to="/contato" className="hover:text-[#F5A623] transition-colors">CONTATO</Link></li>
+            <li><Link to="/blog" className="hover:text-[#F5A623] transition-colors">BLOG</Link></li>
           </ul>
         </div>
         <div>

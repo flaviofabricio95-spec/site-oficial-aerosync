@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795803003825,
+      "tag": "0000_institutional_blog",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795803058804,
+      "tag": "0001_atomic_blog_save",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795803434156,
+      "tag": "0002_public_blog_projection",
+      "breakpoints": true
+    }
+  ]
+}

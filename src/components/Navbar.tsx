@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
+import { Button } from '@/components/ui/button';
 
 const LOGO_URL = "https://i.imgur.com/FtUHZap.png";
 
@@ -9,6 +10,7 @@ const NAV_ITEMS = [
   { label: "HISTÓRIA", to: "/historia" },
   { label: "SERVIÇOS", to: "/servicos" },
   { label: "CONTATO", to: "/contato" },
+  { label: "BLOG", to: "/blog" },
 ] as const;
 
 type NavbarProps = {
@@ -67,13 +69,15 @@ export function Navbar({ variant = "solid" }: NavbarProps) {
             </Link>
           )}
 
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             onClick={() => setOpen((v) => !v)}
             className={`md:hidden ${isHero ? "text-gray-900" : "text-[#1E3A5F]"}`}
             aria-label="Menu"
           >
             {open ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          </Button>
         </div>
 
         {open && (

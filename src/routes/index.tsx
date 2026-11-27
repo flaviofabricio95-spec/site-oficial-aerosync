@@ -9,6 +9,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Certificações, auditorias e SGSO/SMS com precisão. Consultoria aeronáutica em conformidade total com a ANAC." },
       { property: "og:title", content: "AeroSync — Consultoria Aeronáutica ANAC" },
       { property: "og:description", content: "Sua operação aérea em conformidade total com a ANAC." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /blog/login
+Disallow: /blog/painel
+Disallow: /blog/editor
+Disallow: /blog/usuarios
+Disallow: /blog/categorias
+Disallow: /auth
+Disallow: /reset-password
+Sitemap: https://elite-launch-pad.lovable.app/sitemap.xml
