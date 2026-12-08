@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest, setResponseHeader } from "@tanstack/react-start/server";
 import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { requireBlogAuth as requireSupabaseAuth } from "./auth-middleware";
 import type { Json, Tables } from "@/integrations/supabase/types";
 import { filtersSchema, idSchema, postSchema } from "./schemas";
 function publicPost(p: Partial<Tables<"blog_public_posts">>) {
